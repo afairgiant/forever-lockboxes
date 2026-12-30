@@ -3,6 +3,8 @@
 A World of Warcraft: Forever addon. Footlockers, strongboxes and lockboxes in the world sparkle gold when
 you come near.
 
+![A lockbox sparkling gold](media/sparkle.png)
+
 It uses the same method as OneForAll's "Sparkle on herbs & ore", and the two can run together.
 
 ## Limits

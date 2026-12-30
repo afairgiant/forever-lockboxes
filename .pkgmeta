@@ -1,0 +1,9 @@
+package-as: ForeverLockboxes
+
+# CurseForge and GitHub release notes come from here, not the commit list.
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - tests

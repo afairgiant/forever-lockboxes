@@ -2,8 +2,9 @@
 ## Title: Forever Lockboxes
 ## Notes: Lockboxes, footlockers and strongboxes in the world sparkle as you come near.
 ## Author: afairgiant
-## Version: 0.1.0
+## Version: @project-version@
 ## X-License: GPL-3.0-or-later
+## X-Curse-Project-ID: 1920382
 ## SavedVariables: ForeverLockboxesDB
 ## IconTexture: Interface\Icons\INV_Misc_Key_03
 

@@ -1,0 +1,24 @@
+name: release
+
+# Pushing a tag like v0.1.0 runs the tests, then packages the addon (leaving out what .pkgmeta lists)
+# and uploads it to CurseForge and a GitHub release. Needs the CF_API_KEY repository secret.
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: pip install lupa
+      - run: python tests/test_addon.py
+      - uses: BigWigsMods/packager@v2
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

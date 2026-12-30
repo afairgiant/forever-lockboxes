@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Forever Lockboxes
+## Notes: Lockboxes, footlockers and strongboxes in the world sparkle as you come near.
+## Author: afairgiant
+## Version: 0.1.0
+## X-License: GPL-3.0-or-later
+## SavedVariables: ForeverLockboxesDB
+## IconTexture: Interface\Icons\INV_Misc_Key_03
+
+Data.lua
+Glow.lua
+Core.lua

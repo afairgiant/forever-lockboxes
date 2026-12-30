@@ -8,7 +8,7 @@ ns.Glow = Glow
 
 local ASSETS = "Interface\\AddOns\\" .. ADDON .. "\\Assets\\"
 local sin, cos, sqrt, random, min, max, pi = math.sin, math.cos, math.sqrt, math.random, math.min, math.max, math.pi
-local R, G, B = 0.35, 0.75, 1.00 -- blue, so it isn't mistaken for OneForAll's gold herbs and ore
+local R, G, B = 1.00, 0.76, 0.26 -- gold
 local SIZE, OFFSET_Y = 120, -45
 local STARS, DUST = 6, 3
 

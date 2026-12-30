@@ -1,6 +1,6 @@
 # Forever Lockboxes
 
-A World of Warcraft: Forever addon. Footlockers, strongboxes and lockboxes in the world sparkle blue when
+A World of Warcraft: Forever addon. Footlockers, strongboxes and lockboxes in the world sparkle gold when
 you come near.
 
 It uses the same method as OneForAll's "Sparkle on herbs & ore", and the two can run together.

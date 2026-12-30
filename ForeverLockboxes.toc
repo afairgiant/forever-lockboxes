@@ -1,13 +1,17 @@
 ## Interface: 16001
 ## Title: Forever Lockboxes
-## Notes: Lockboxes, footlockers and strongboxes in the world sparkle as you come near.
+## Notes: Lockboxes, footlockers and strongboxes in the world sparkle as you come near, and are counted as you open them.
 ## Author: afairgiant
 ## Version: @project-version@
 ## X-License: GPL-3.0-or-later
 ## X-Curse-Project-ID: 1920382
 ## SavedVariables: ForeverLockboxesDB
 ## IconTexture: Interface\Icons\INV_Misc_Key_03
+## AddonCompartmentFunc: ForeverLockboxes_OnAddonCompartmentClick
 
 Data.lua
 Glow.lua
 Core.lua
+Counter.lua
+Window.lua
+MinimapButton.lua

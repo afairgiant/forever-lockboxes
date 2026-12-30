@@ -32,6 +32,16 @@ local function readable(value)
   if value ~= nil and issecretvalue and issecretvalue(value) then return nil end
   return value
 end
+ns.say, ns.call, ns.readable = say, call, readable
+
+function ns.GetDB()
+  if not db then
+    ForeverLockboxesDB = type(ForeverLockboxesDB) == "table" and ForeverLockboxesDB or {}
+    db = ForeverLockboxesDB
+    if db.enabled == nil then db.enabled = true end
+  end
+  return db
+end
 
 -- Game settings ------------------------------------------------------------------------------------------
 
@@ -116,13 +126,9 @@ end
 local function kindOf(unit)
   local id, name, cursor = describe(unit)
   if id and ns.LOCKBOX_IDS[id] then return "lock" end
-  if type(name) == "string" then
-    name = name:lower()
-    for _, word in ipairs(ns.LOCKBOX_WORDS) do
-      if name:find(word, 1, true) then return "lock" end
-    end
-  end
-  return cursorKind(cursor)
+  local kind = ns.IsLockboxName(name) and "lock" or cursorKind(cursor)
+  if kind == "lock" and id and name then ns.Counter.Learn(id, name) end
+  return kind
 end
 
 -- Decide -------------------------------------------------------------------------------------------------
@@ -179,10 +185,7 @@ end
 events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function(_, event, unit)
   if event == "PLAYER_LOGIN" then
-    ForeverLockboxesDB = type(ForeverLockboxesDB) == "table" and ForeverLockboxesDB or {}
-    db = ForeverLockboxesDB
-    if db.enabled == nil then db.enabled = true end
-    if db.enabled then start() end
+    if ns.GetDB().enabled then start() end
     return
   elseif event == "PLAYER_REGEN_DISABLED" then
     -- last moment before settings lock: otherwise every corpse and NPC you pass in combat gets a nameplate
@@ -228,6 +231,10 @@ SlashCmdList.FOREVERLOCKBOXES = function(message)
     db.enabled = false
     stop()
     say("off.")
+  elseif command == "stats" then
+    ns.Window.Toggle()
+  elseif command == "minimap" then
+    ns.MinimapButton.Toggle()
   elseif command == "check" then
     check()
   elseif command == "test" then
@@ -235,7 +242,9 @@ SlashCmdList.FOREVERLOCKBOXES = function(message)
     C_Timer.After(5, function() if Glow.anchor == UIParent then Glow.Hide(); queue() end end)
   else
     say("it's " .. (db.enabled and "on" or "off") .. ".")
-    print("  /flb on, /flb off")
+    print("  /flb on, /flb off - the sparkle; boxes are counted either way")
+    print("  /flb stats - how many lockboxes you've opened")
+    print("  /flb minimap - show or hide the minimap button")
     print("  /flb test - show the sparkle in the middle of the screen for 5 seconds")
     print("  /flb check - what the game says about the object next to you")
   end
